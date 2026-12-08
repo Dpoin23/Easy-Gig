@@ -1,54 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy Gig</title>
-
+    <meta name="theme-color" content="#0f766e">
+    <title>Sign In — Easy Gig</title>
     <link rel="stylesheet" href="styles/styles.css">
 </head>
 
 <body class="signin-body">
-    <div class="Header" id="header">
-        <div class="Header-image"><a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig"/></a></div>
-        <div class="Header-obj"><a href="index.html">Home</a></div>
-        <div class="Header-obj"><a href="post.html">Post</a></div>
-        <div class="Header-account" id="account-menu">
-            <button type="button" class="account-toggle" id="account-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="account-panel">Account</button>
-            <div class="account-panel" id="account-panel" hidden></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="Header site-header" id="header">
+        <div class="Header-image">
+            <a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig"/></a>
         </div>
-    </div>
+        <nav class="Header-nav" aria-label="Primary">
+            <div class="Header-obj"><a href="index.html">Home</a></div>
+            <div class="Header-obj"><a href="post.html">Post</a></div>
+            <div class="Header-account" id="account-menu">
+                <button type="button" class="account-toggle" id="account-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="account-panel">Account</button>
+                <div class="account-panel" id="account-panel" hidden></div>
+            </div>
+        </nav>
+    </header>
 
-    <hr class="topline"/>
+    <main id="main-content">
+        <div class="signin-box">
+            <div class="form-heading">
+                <h1>Sign In</h1>
+                <p>Use your Easy Gig account to bid, message, and post.</p>
+            </div>
+            <form id="signin-form">
+                <ul class="signin-ul" id="signin-ul">
+                    <li class="signin-li"><label for="email"><strong>Email Address</strong></label></li>
+                    <li class="signin-li"><input type="email" id="email" name="email" required autocomplete="email" spellcheck="false" inputmode="email"></li>
 
-    <div class="signin-box">
-        <form id="signin-form">
-            <ul class="signin-ul" id="signin-ul">
-                <li class="signin-li"><strong>Email Address</strong></li>
-                <li class="signin-li"><input type="text" id="email" name="email" required></li>
+                    <li class="signin-li"><label for="password"><strong>Password</strong></label></li>
+                    <li class="signin-li"><input type="password" id="password" name="password" required autocomplete="current-password"></li>
 
-                <li class="signin-li"><strong>Password</strong></li>
-                <li class="signin-li"><input type="password" id="password" name="password" required></li>
+                    <li>
+                        <div class="signin-button-div">
+                            <button class="signin-button" type="submit">Sign In</button>
+                        </div>
+                    </li>
 
-                <li>
-                    <div class="signin-button-div">
-                        <button class="signin-button" type="submit">Sign In</button>
-                    </div>
-                </li>
-                
-                <li class="signin-or signin-li">or</li>
-                <li class="signin-li signin-createacclink"><a href="createacc.html" class="Header-obj">Create Account</a></li>
+                    <li class="signin-or signin-li">or</li>
+                    <li class="signin-li signin-createacclink"><a href="createacc.html" class="Header-obj">Create Account</a></li>
 
-                <li class="signin-logo">
-                    <img src="images/Logo.png" width="125px" height="50px"/>
-                </li>
-            </ul>
-        </form>
-    </div>
+                    <li class="signin-logo">
+                        <img src="images/Logo.png" width="125" height="50" alt="">
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </main>
 
     <script src="javascript/updateHeaderScript.js"></script>
     <script src="javascript/signin.js"></script>
 </body>
-
 </html>

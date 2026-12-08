@@ -1,63 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy Gig</title>
-
+    <meta name="theme-color" content="#0f766e">
+    <title>Create Account — Easy Gig</title>
     <link rel="stylesheet" href="styles/styles.css">
 </head>
 
 <body class="createacc-body">
-    <div class="Header" id="header">
-        <div class="Header-image"><a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig"/></a></div>
-        <div class="Header-obj"><a href="index.html">Home</a></div>
-        <div class="Header-obj"><a href="post.html">Post</a></div>
-        <div class="Header-account" id="account-menu">
-            <button type="button" class="account-toggle" id="account-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="account-panel">Account</button>
-            <div class="account-panel" id="account-panel" hidden></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="Header site-header" id="header">
+        <div class="Header-image">
+            <a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig"/></a>
         </div>
-    </div>
+        <nav class="Header-nav" aria-label="Primary">
+            <div class="Header-obj"><a href="index.html">Home</a></div>
+            <div class="Header-obj"><a href="post.html">Post</a></div>
+            <div class="Header-account" id="account-menu">
+                <button type="button" class="account-toggle" id="account-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="account-panel">Account</button>
+                <div class="account-panel" id="account-panel" hidden></div>
+            </div>
+        </nav>
+    </header>
 
-    <hr class="topline"/>
+    <main id="main-content">
+        <div class="createacc-box">
+            <div class="form-heading">
+                <h1>Create Account</h1>
+                <p>Join Easy Gig to post work or pick up local gigs.</p>
+            </div>
+            <form id="createacc-form">
+                <ul class="createacc-ul" id="createacc-ul">
+                    <li class="createacc-li"><label for="name"><strong>Name</strong></label></li>
+                    <li class="createacc-li">
+                        <input type="text" id="name" name="name" required autocomplete="name">
+                    </li>
 
-    <div class="createacc-box">
-        <form id="createacc-form">
-            <ul class="createacc-ul" id="createacc-ul">
-                <li class="createacc-li"><strong>Name</strong></li>
-                <li class="createacc-li">
-                    <input type="text" id="name" name="name" required>
-                </li>
+                    <li class="createacc-li"><label for="email"><strong>Email Address</strong></label></li>
+                    <li class="createacc-li">
+                        <input type="email" id="email" name="email" required autocomplete="email" spellcheck="false" inputmode="email">
+                    </li>
 
-                <li class="createacc-li"><strong>Email Address</strong></li>
-                <li class="createacc-li">
-                    <input type="text" id="email" name="email" required>
-                </li>
+                    <li class="createacc-li"><label for="password"><strong>Password</strong></label></li>
+                    <li class="createacc-li">
+                        <input type="password" id="password" name="password" minlength="8" maxlength="64" required autocomplete="new-password">
+                    </li>
 
-                <li class="createacc-li"><strong>Password</strong></li>
-                <li class="createacc-li">
-                    <input type="password" id="password" name="password" minlength="8" maxlength="64" required>
-                </li>
+                    <li class="createacc-li"><label for="confirm"><strong>Confirm Password</strong></label></li>
+                    <li class="createacc-li">
+                        <input type="password" id="confirm" name="confirm" minlength="8" maxlength="64" required autocomplete="new-password">
+                    </li>
 
-                <li class="createacc-li"><strong>Confirm Password</strong></li>
-                <li class="createacc-li">
-                    <input type="password" id="confirm" name="confirm" minlength="8" maxlength="64" required>
-                </li>
+                    <li class="createacc-button-div">
+                        <button class="createacc-button" type="submit">Create Account</button>
+                    </li>
 
-                <li class="createacc-button-div">
-                    <button class="createacc-button" type="submit">Create Account</button>
-                </li>
-
-                <li class="createacc-logo">
-                    <img src="images/Logo.png" width="125px" height="50px"/>
-                </li>
-            </ul>
-        </form>
-    </div>
+                    <li class="createacc-logo">
+                        <img src="images/Logo.png" width="125" height="50" alt="">
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </main>
 
     <script src="javascript/updateHeaderScript.js"></script>
     <script src="javascript/create.js"></script>
 </body>
-
 </html>

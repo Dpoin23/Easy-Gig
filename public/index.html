@@ -1,37 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy Gig</title>
-
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Easy Gig — find local work nearby or post a gig in minutes.">
+    <title>Easy Gig — Local gigs near you</title>
     <link rel="stylesheet" href="styles/styles.css">
 </head>
 
 <body id="main-body" class="main-body">
-    <main>
-        <div class="Header" id="header">
-            <div class="Header-image"><a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig"/></a></div>
-            <div class="Header-obj"><a href="index.html">Home</a></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="Header site-header" id="header">
+        <div class="Header-image">
+            <a href="index.html"><img src="images/Logo.png" width="130" height="48" alt="Easy Gig" fetchpriority="high"/></a>
+        </div>
+        <nav class="Header-nav" aria-label="Primary">
+            <div class="Header-obj"><a href="index.html" aria-current="page">Home</a></div>
             <div class="Header-obj"><a href="post.html">Post</a></div>
             <div class="Header-account" id="account-menu">
                 <button type="button" class="account-toggle" id="account-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="account-panel">Account</button>
                 <div class="account-panel" id="account-panel" hidden></div>
             </div>
-        </div>
+        </nav>
+    </header>
 
-        <hr class="topline"/>
+    <main id="main-content">
+        <section class="page-hero" aria-labelledby="home-hero-title">
+            <div class="page-hero-brand" translate="no">Easy Gig</div>
+            <h1 id="home-hero-title">Local work, posted and found nearby</h1>
+            <p>Search gigs by title, place, or pay — or post one and hire from real bids.</p>
+            <div class="page-hero-actions">
+                <a class="hero-cta" href="post.html">Post a Gig</a>
+                <a class="hero-cta-secondary" href="#search-form">Browse gigs</a>
+            </div>
+        </section>
 
         <div class="search-box">
-            <form id="search-form">
+            <form id="search-form" role="search" aria-label="Search gigs">
                 <div class="search-bar" id="search-bar">
                     <div class="place-picker search-place-picker" id="search-place-picker">
-                        <input type="text" placeholder="Search for a Gig" class="search-input" name="search" id="search-input">
+                        <label class="visually-hidden" for="search-input">Search</label>
+                        <input type="search" placeholder="Search for a gig…" class="search-input" name="search" id="search-input" autocomplete="off" spellcheck="false">
                         <input type="hidden" name="placeId" id="search-place-id">
                         <ul class="place-suggestions" hidden></ul>
                     </div>
-                    <label class="search-label">Search By:</label>
+                    <label class="search-label" for="search-select">Search by</label>
                     <select class="search-select" name="search-select" id="search-select">
                         <option value="Title">Title</option>
                         <option value="Location">Location</option>
@@ -56,13 +71,13 @@
             </form>
         </div>
 
-        <div id="search-results"></div>
+        <div id="search-results" aria-live="polite"></div>
     </main>
 
     <footer class="footer">
-        <div class="footer-header"><strong>Contact Us</strong></div>
-        <div class="footer-info">davidpoindexter03@gmail.com | 425-780-2463</div>
-        <div class="footer-image"><img src="images/Logo.png" width="135" height="50"></div>
+        <div class="footer-header">Contact</div>
+        <div class="footer-info">davidpoindexter03@gmail.com · (425) 780-2463</div>
+        <div class="footer-image"><img src="images/Logo.png" width="135" height="50" alt=""></div>
     </footer>
 
     <script src="javascript/updateHeaderScript.js"></script>
@@ -70,5 +85,4 @@
     <script src="javascript/gigLocation.js"></script>
     <script src="javascript/main.js"></script>
 </body>
-
 </html>
