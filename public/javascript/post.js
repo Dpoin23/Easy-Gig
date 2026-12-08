@@ -104,9 +104,7 @@ function showPostStatus(message, kind) {
     const status = document.getElementById('post-status');
     status.hidden = false;
     status.textContent = message;
-    status.style.color = kind === 'ok' ? 'rgb(21, 187, 21)' : 'red';
-    status.style.fontSize = '16px';
-    status.style.textAlign = 'center';
+    status.className = 'post-li form-status ' + (kind === 'ok' ? 'form-status-ok' : 'form-status-error');
 }
 
 function samePhoto(file, other) {
@@ -193,11 +191,8 @@ function showPhotoNote(message) {
 }
 
 function requireSignIn() {
-    showPostStatus('', 'error');
     const status = document.getElementById('post-status');
     status.hidden = false;
+    status.className = 'post-li form-status form-status-error';
     status.innerHTML = "To create a post you must <a href='signin.html' class='Header-obj'>Sign In</a>";
-    status.style.color = 'red';
-    status.style.fontSize = '16px';
-    status.style.textAlign = 'center';
 }

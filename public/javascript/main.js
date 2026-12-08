@@ -252,17 +252,25 @@ function couldNotFind(message) {
     results.innerHTML = '';
 
     const response_message_div = document.createElement('div');
-    response_message_div.innerText = `${message}`;
-    response_message_div.style.color = 'red';
-    response_message_div.style.fontSize = '18px';
-    response_message_div.style.margin = '2%';
-    response_message_div.style.display = 'flex';
-    response_message_div.style.justifyContent = 'center';
+    response_message_div.className = 'search-empty';
+    response_message_div.setAttribute('role', 'status');
+    response_message_div.textContent = message;
 
     results.appendChild(response_message_div);
 }
 
+function showSearchLoading() {
+    const results = document.getElementById('search-results');
+    results.innerHTML = '';
+    const loading = document.createElement('div');
+    loading.className = 'search-loading';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Searching…';
+    results.appendChild(loading);
+}
+
 async function runSearch(url, emptyMessage) {
+    showSearchLoading();
     try {
         const response = await fetch(url);
 
@@ -284,6 +292,7 @@ async function runSearch(url, emptyMessage) {
         displayGrouped(relevant, related);
     } catch (err) {
         console.error(err);
+        couldNotFind('Something went wrong while searching. Try again.');
     }
 }
 

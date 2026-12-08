@@ -62,16 +62,13 @@ function accountNotFound() {
         const email = document.getElementById("email");
         const password = document.getElementById("password");
         
-        notFound.innerText = "Error, your email or password is incorrect";
-        notFound.style.textAlign = "center";
-        notFound.style.color = "red";
-        notFound.style.fontSize = "16px";
-        notFound.style.margin = "2%";
+        notFound.className = "create-error-message";
+        notFound.setAttribute("role", "alert");
+        notFound.textContent = "Email or password is incorrect. Try again.";
 
-        email.style.border = "2px solid black";
-        password.style.border = "2px solid black";
+        email.classList.add("input-invalid");
+        password.classList.add("input-invalid");
 
-        ul.children[4].style.marginTop = "0";
         ul.insertBefore(notFound, ul.children[4]);
     };
 }
